@@ -1,0 +1,8 @@
+# Section 5: Security, Error Handling and Failure Scenarios
+
+| Test | Steps | Expected | Actual | Risk |
+|---|---|---|---|---|
+| SEC-01: Access another user's account | Request `GET /accounts/17118` using User A's setup in Postman. | User A should not be able to access User B's account details. | Returned `200 OK` with account ID `17118`, customer ID `13877`, and balance `515.50`. Authentication status was not confirmed. | High |
+| SEC-02: Transfer from another user's account | Send a transfer request using account `17118` as the sender and account `17229` as the recipient. | The system should prevent a user from transferring money from another customer's account. | The request returned `200 OK`. The system confirmed a `$1` transfer from account `17118` to `17229`. Both account balances changed as expected. | High |
+| SEC-03: Duplicate transfer request | Sent the same `$1` transfer request twice in quick succession from account `17229` to account `17118`. | The system should prevent the same transfer from being processed twice. | Both requests returned success. Account `17229` had two separate `$1` debit transactions (IDs `27796` and `28351`). | High |
+

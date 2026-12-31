@@ -1,0 +1,22 @@
+# Section 8 – Database Findings
+
+After checking the sample data with my SQL queries, I found the following issues:
+
+1. Query 1 – Balance mismatch:** Accounts 1001, 1002 and 1003 have stored balances that do not match the balances calculated from their successful transactions. I would investigate the transactions responsible and correct the balances after confirming the cause.
+
+2. Query 2 – Missing or duplicate transactions:** Transfer TRF-0004 has two successful debit transactions instead of one. I would investigate why the sender was debited twice and ensure the extra debit is corrected.
+
+3. Query 3 – Duplicate debit:** TRF-0004 debited account 1002 twice. I would investigate the duplicate transaction and make sure the customer is not charged twice.
+
+4. Query 4 – Missing transfer record:** TRF-0099 appears in the transactions table but does not exist in the transfers table. I would investigate why the debit was recorded without a corresponding transfer.
+
+5. Query 5 – Failed transfer with debit:** TRF-0005 is marked as FAILED, but account 1001 was still debited ₦8,050. I would investigate the transaction and refund the customer if the transfer genuinely failed.
+
+6. Query 6 – Daily transfer limit:** No customer exceeded their daily transfer limit in the supplied data.
+
+These are the issues I found from the sample data. I would investigate each one further before making any changes to customer balances.
+
+
+
+jeromeejeh - 12767
+13899

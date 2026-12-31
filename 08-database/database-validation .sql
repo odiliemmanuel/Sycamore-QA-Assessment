@@ -1,10 +1,9 @@
--- SECTION 8: DATABASE VALIDATION
--- SQL written for the schema given in the assessment.
+-- Section 8: Database Validation
+-- These queries use the table and column names from the assessment schema.
 
 
--- QUERY 1:
--- Find accounts whose stored balance differs from the balance
--- calculated from all SUCCESS transactions. Show the difference.
+-- Query 1: Find accounts where the stored balance is different
+-- from the balance calculated using successful transactions.
 
 SELECT
     a.account_id,
@@ -50,13 +49,8 @@ HAVING
 ORDER BY a.account_id;
 
 
-
-
-
-
--- QUERY 2:
--- Find SUCCESS transfers that do not have exactly one SUCCESS
--- DEBIT and exactly one SUCCESS CREDIT transaction.
+-- Query 2: Find successful transfers that do not have
+-- exactly one successful debit and one successful credit.
 
 SELECT
     tr.reference,
@@ -98,11 +92,7 @@ HAVING
     ) <> 1;
 
 
-
-
-
--- QUERY 3:
--- Find references debited more than once on the same account.
+-- Query 3: Find references that debit the same account more than once.
 
 SELECT
     reference,
@@ -118,13 +108,8 @@ GROUP BY
 HAVING COUNT(*) > 1;
 
 
-
-
-
-
--- QUERY 4:
--- Find transaction references that do not exist in transfers.
--- FND- references are wallet funding and are intentionally excluded.
+-- Query 4: Find transactions whose reference is not in the transfers table.
+-- FND- references are funding transactions, so they are not included.
 
 SELECT
     t.reference,
@@ -140,12 +125,7 @@ WHERE
     AND t.reference NOT LIKE 'FND-%';
 
 
-
-
-
-
--- QUERY 5:
--- Find FAILED transfers that still have a SUCCESS DEBIT.
+-- Query 5: Find failed transfers that still have a successful debit.
 
 SELECT
     tr.reference,
@@ -163,13 +143,9 @@ WHERE
     AND t.status = 'SUCCESS';
 
 
-
-
-
--- QUERY 6:
--- Find customers whose total SUCCESS transfer amount on one day
--- exceeds their KYC-tier daily limit. The fee is not included.
--- KYC tiers are stored as integers: 1, 2, and 3.
+-- Query 6: Find customers whose successful transfer amount
+-- for one day is above their daily limit.
+-- The transfer fee is not included in the daily total.
 
 SELECT
     c.customer_id,
